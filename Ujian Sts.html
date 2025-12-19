@@ -1,0 +1,45 @@
+<html>
+<head>
+     <title>Ujian ujian</title> 
+</head>
+<body>
+  <script>
+      let hargaBuku = 5000;
+      let jumlahPembeli = 2;
+      let totalPendapatanAwal = 0;
+      let totalPendapatanAkhir = 0;
+      let jenisdiskon ="";
+      for (let i = 1; i <= jumlahPembeli; i++) {
+        console.log("Data Pembeli " + (i));
+        let jumlahBuku = (prompt("Masukkan jumlah buku yang dibeli ke-" + (i)));
+        let totalHargaAwal = jumlahBuku * hargaBuku;
+        let totalDiskon = 0;
+        if (jumlahBuku <= 100) {
+          totalDiskon = 0;
+        } 
+        else if (jumlahBuku <= 200) {
+          let bukuPertama = 100 * hargaBuku * 0.05;
+          let sisaBuku = (jumlahBuku - 100) * hargaBuku * 0.15;
+          totalDiskon = bukuPertama + sisaBuku;
+          jenisdiskon = (sisaBuku, "Diskon Kecil")
+        } 
+        else {
+          let diskon1 = 100 * hargaBuku * 0.07;   
+          let diskon2 = 100 * hargaBuku * 0.17;
+          let sisa = (jumlahBuku - 200) * hargaBuku * 0.27;
+          totalDiskon = diskon1 + diskon2 + sisa;
+          jenisdiskon = (sisa, "Diskon Besar")
+        }
+        let totalBayar = totalHargaAwal - totalDiskon;
+        console.log("Jumlah buku: " + jumlahBuku);
+        console.log("Harga Awal: Rp " + totalHargaAwal);
+        console.log("Total diskon: Rp " + totalDiskon);
+        console.log("Harga Akhir: Rp " + totalBayar);
+        console.log("Jenis Diskon: " + jenisdiskon)
+      }
+
+
+
+  </script>
+  </body>
+</html>
